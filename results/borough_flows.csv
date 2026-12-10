@@ -1,0 +1,13 @@
+pickup_borough,dropoff_borough,trips
+Manhattan,Manhattan,7767179
+Queens,Manhattan,465914
+Manhattan,Queens,243130
+Manhattan,Brooklyn,171261
+Queens,Queens,156392
+Queens,Brooklyn,118838
+Brooklyn,Brooklyn,43726
+Brooklyn,Manhattan,29498
+Manhattan,Bronx,24723
+Manhattan,EWR,20561
+Queens,Bronx,16559
+Brooklyn,Queens,10534

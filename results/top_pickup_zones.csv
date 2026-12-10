@@ -1,0 +1,16 @@
+pickup_borough,pickup_zone,trips,pct_of_trips,avg_ticket
+Manhattan,Midtown Center,441006,4.81,24.34
+Manhattan,Upper East Side South,429038,4.67,20.16
+Manhattan,Upper East Side North,406121,4.43,20.65
+Queens,JFK Airport,404221,4.4,82.16
+Manhattan,Midtown East,327274,3.57,23.74
+Manhattan,Times Sq/Theatre District,318710,3.47,27.31
+Manhattan,Penn Station/Madison Sq West,310981,3.39,24.6
+Manhattan,Lincoln Square East,307298,3.35,21.56
+Queens,LaGuardia Airport,277931,3.03,67.07
+Manhattan,Upper West Side South,273261,2.98,21.51
+Manhattan,Midtown North,268191,2.92,23.99
+Manhattan,Murray Hill,263596,2.87,23.46
+Manhattan,Union Sq,250036,2.72,22.14
+Manhattan,East Chelsea,244355,2.66,25.08
+Manhattan,Clinton East,237494,2.59,23.26

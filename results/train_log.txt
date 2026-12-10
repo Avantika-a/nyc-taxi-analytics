@@ -1,0 +1,92 @@
+﻿loaded train 3,000,000 (sampled from Jan-Feb), test 3,427,277 (all of March) in 10s
+{
+  "split": {
+    "train": "2024-01-01 to 2024-02-29 (3M-row sample)",
+    "test": "2024-03-01 to 2024-03-31 (all trips)",
+    "test_rows": 3427277
+  },
+  "duration": {
+    "model": {
+      "r2": 0.841,
+      "mae": 2.903,
+      "median_ae": 1.71,
+      "mape_pct": 19.16
+    },
+    "baseline_speed_by_hour": {
+      "r2": -1.1016,
+      "mae": 8.701,
+      "median_ae": 2.776,
+      "mape_pct": 40.91
+    },
+    "baseline_zone_pair_median": {
+      "r2": 0.6302,
+      "mae": 4.549,
+      "median_ae": 2.8,
+      "mape_pct": 32.36
+    },
+    "train_seconds": 200,
+    "interval_80": {
+      "quantile_regression": {
+        "coverage_pct": 77.0,
+        "median_width_min": 6.6
+      },
+      "conformalized": {
+        "coverage_pct": 77.8,
+        "median_width_min": 6.7,
+        "adjustment_min": 0.054,
+        "calibration_rows": 438075
+      }
+    },
+    "ablation_without_distance": {
+      "r2": 0.7866,
+      "mae": 3.566,
+      "median_ae": 2.307,
+      "mape_pct": 27.11
+    }
+  },
+  "fare": {
+    "model": {
+      "r2": 0.9577,
+      "mae": 1.763,
+      "median_ae": 1.049,
+      "mape_pct": 15.37
+    },
+    "baseline_linear_on_distance": {
+      "r2": 0.8975,
+      "mae": 2.987,
+      "median_ae": 2.035,
+      "mape_pct": 23.08
+    }
+  },
+  "demand": {
+    "test_period": "2024-03-18 to 2024-03-31 (day-ahead, 50 zones x 336 hours)",
+    "model_selection_validation_wape_pct": {
+      "base features, tweedie": 16.48,
+      "rich features, tweedie": 17.13,
+      "rich features, poisson slow": 16.93,
+      "rich features, residual on EWM": 16.83,
+      "ensemble: 0.5 x base model + 0.5 x 4-week mean": 16.2,
+      "baseline: 4-week same-hour mean": 16.83
+    },
+    "chosen": "ensemble: 0.5 x base model + 0.5 x 4-week mean",
+    "model": {
+      "r2": 0.9356,
+      "mae": 13.57,
+      "wape_pct": 15.61
+    },
+    "baseline_same_hour_last_week": {
+      "r2": 0.9092,
+      "mae": 15.98,
+      "wape_pct": 18.38
+    },
+    "baseline_4_week_same_hour_mean": {
+      "r2": 0.9332,
+      "mae": 13.89,
+      "wape_pct": 15.97
+    },
+    "city_total_hourly": {
+      "r2": 0.9702,
+      "wape_pct": 6.54
+    }
+  }
+}

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+data/raw/
+*.duckdb
+*.duckdb.wal
+# trained models are ~30 MB: rebuild with python models.py
+models/*.txt
+!models/conformal_adjustment_min.txt

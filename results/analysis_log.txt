@@ -1,0 +1,12 @@
+﻿Cleaned + joined trips in 2.4s
+[    990 ms] data_quality  (1 rows)
+[    248 ms] headline_kpis  (1 rows)
+[    170 ms] demand_by_hour_weekday  (168 rows)
+[    626 ms] speed_by_hour  (24 rows)
+[    163 ms] top_pickup_zones  (15 rows)
+[    190 ms] borough_flows  (12 rows)
+[    108 ms] tips_by_payment  (5 rows)
+[     45 ms] tip_pct_by_hour  (24 rows)
+[    131 ms] airport_trips  (4 rows)
+[     31 ms] daily_trips  (91 rows)
+Group-by over 9,177,613 trips into 261 zones: 20 ms

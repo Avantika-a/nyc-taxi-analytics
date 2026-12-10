@@ -1,0 +1,6 @@
+payment,trips,pct_of_trips,avg_tip,tip_pct_of_fare
+Credit card,7180864,78.2,4.19,22.6
+Cash,1266620,13.8,0.0,0.0
+Other/unknown,628265,6.8,1.07,5.5
+Dispute,70683,0.8,0.01,0.1
+No charge,31181,0.3,0.01,0.0
