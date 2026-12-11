@@ -57,7 +57,7 @@ def pair_distance():
                             FROM trips WHERE tpep_pickup_datetime < '2024-03-01' GROUP BY 1, 2""").df()
 
 
-st.title("NYC Yellow Taxi Analytics — Q1 2024")
+st.title("NYC Yellow Taxi Analytics: Q1 2024")
 tab1, tab2, tab3, tab4 = st.tabs(["Demand explorer", "Fare & ETA estimator (ML)", "Demand forecast", "Model performance"])
 zones = con().execute("SELECT LocationID, Borough, Zone FROM zones WHERE Borough NOT IN ('Unknown', 'N/A') ORDER BY Zone").df()
 zone_label = {r.LocationID: f"{r.Zone} ({r.Borough})" for r in zones.itertuples()}
@@ -86,7 +86,7 @@ with tab1:
     grid = hm.pivot(index="d", columns="h", values="n").reindex(range(1, 8))
     fig = go.Figure(go.Heatmap(z=grid.values, x=list(grid.columns), y=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
                                colorscale=[[0, "#cce3fd"], [0.5, "#338ced"], [1, "#0e3d7e"]],
-                               hovertemplate="%{y} %{x}:00 — %{z:,} trips<extra></extra>"))
+                               hovertemplate="%{y} %{x}:00, %{z:,} trips<extra></extra>"))
     fig.update_layout(title="Trips by weekday and pickup hour", xaxis_title="Hour", yaxis_autorange="reversed")
     l, r = st.columns([3, 2])
     l.plotly_chart(style(fig, 360), width="stretch")
@@ -160,7 +160,7 @@ with tab3:
         fig = go.Figure()
         fig.add_scatter(x=d.ts, y=d.pickups, name="Actual", line_color=BLUE)
         fig.add_scatter(x=d.ts, y=d.forecast, name="Day-ahead forecast", line_color=ORANGE)
-        fig.update_layout(title=f"Hourly pickups — {choice} (test period 18–31 Mar 2024)", hovermode="x unified")
+        fig.update_layout(title=f"Hourly pickups: {choice} (test period 18–31 Mar 2024)", hovermode="x unified")
         st.plotly_chart(style(fig, 400), width="stretch")
 
 with tab4:
